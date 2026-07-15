@@ -1,0 +1,14 @@
+{% extends "tournaments/base.html" %}
+{% block title %}Leaderboard — {{ tournament.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'tournament_detail' tournament.pk %}">&larr; {{ tournament.name }}</a></p>
+  <h2>Leaderboard — {{ tournament.name }}</h2>
+  <table>
+    <tr><th>#</th><th>Player</th><th>Played</th><th>Wins</th><th>Losses</th><th>Points</th></tr>
+    {% for s in standings %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ s.handle }}</td><td>{{ s.played }}</td><td>{{ s.wins }}</td><td>{{ s.losses }}</td><td><strong>{{ s.points }}</strong></td></tr>
+    {% empty %}
+      <tr><td colspan="6">No results yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "tournaments/base.html" %}
+{% block title %}Tournaments{% endblock %}
+{% block content %}
+  <h2>Tournaments</h2>
+  {% if tournaments %}
+  <table>
+    <tr><th>Name</th><th>Game</th><th>Date</th><th>Status</th><th>Slots left</th></tr>
+    {% for t in tournaments %}
+      <tr>
+        <td><a href="{% url 'tournament_detail' t.pk %}">{{ t.name }}</a></td>
+        <td>{{ t.game.name }}</td>
+        <td>{{ t.start_date }}</td>
+        <td><span class="tag">{{ t.get_status_display }}</span></td>
+        <td>{{ t.slots_left }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No tournaments yet. Add some in the <a href="/admin/">admin</a>.</p>
+  {% endif %}
+{% endblock %}

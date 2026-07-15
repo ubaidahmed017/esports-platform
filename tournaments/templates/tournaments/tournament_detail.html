@@ -1,0 +1,28 @@
+{% extends "tournaments/base.html" %}
+{% block title %}{{ tournament.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'tournament_list' %}">&larr; All tournaments</a></p>
+  <h2>{{ tournament.name }} <span class="tag">{{ tournament.get_status_display }}</span></h2>
+  <p>{{ tournament.game.name }} · {{ tournament.start_date }} · {{ tournament.slots_left }} slot(s) left</p>
+
+  {% if tournament.status == "open" and not tournament.is_full %}
+  <form method="post" action="{% url 'register' tournament.pk %}">
+    {% csrf_token %}
+    <input type="text" name="handle" placeholder="Your player handle" required>
+    <button type="submit">Register</button>
+  </form>
+  {% endif %}
+
+  <h3>Registered players ({{ registrations|length }})</h3>
+  <ul>{% for r in registrations %}<li>{{ r.player.handle }}</li>{% empty %}<li>None yet.</li>{% endfor %}</ul>
+
+  <h3>Live standings</h3>
+  <table>
+    <tr><th>#</th><th>Player</th><th>P</th><th>W</th><th>L</th><th>Pts</th></tr>
+    {% for s in standings %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ s.handle }}</td><td>{{ s.played }}</td><td>{{ s.wins }}</td><td>{{ s.losses }}</td><td><strong>{{ s.points }}</strong></td></tr>
+    {% empty %}
+      <tr><td colspan="6">No matches played yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}
